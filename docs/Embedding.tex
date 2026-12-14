@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,fancyhdr}
+\geometry{left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=14pt,headsep=10mm,footskip=14mm}
+\definecolor{ink}{HTML}{173E50}
+\definecolor{secondary}{HTML}{306960}
+\usepackage[colorlinks=true,urlcolor=secondary,pdftitle={An effective embedding with seventeen relators}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}THE MAGIC WORD THEOREM}
+\fancyhead[R]{\small\sffamily\color{ink}Embedding lemma \enspace / \enspace \S4.1}
+\fancyfoot[L]{\small\sffamily\color{secondary}Lean formalisation \enspace$\cdot$\enspace \texttt{MagicWord.Embedding}}
+\fancyfoot[R]{\sffamily\thepage\enspace/\enspace 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.06}
+\newcommand{\sectionhead}[1]{\par\addvspace{7pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{secondary}#1}}
+\begin{document}
+{\LARGE\bfseries\color{ink}An effective embedding with seventeen relators\par}
+\medskip
+\textbf{Proposition.} \emph{Given a finite presentation $G=\langle S\mid R\rangle$, one can effectively construct a presentation $B=\langle x,y\mid Q_1,\ldots,Q_{17}\rangle$ and a map $S\to F(x,y)'$ inducing an embedding $G\hookrightarrow B$.}
+
+The bound suffices for \S4.1. Since the image lies in $B'$, the same embedding also provides the preliminary step of \S6.4. We write $a^b=b^{-1}ab$ and $[a,b]=a^{-1}b^{-1}ab$. Permutations act on the left.
+
+\sectionhead{1.\quad Reducing the number of generators}
+Number the generators by distinct nonnegative integers. For the generator numbered $i$, substitute
+$$E_i(x,y)=[y^{x^{2i+1}},y].$$
+Let the target group have generators $x,y$ and precisely the substituted relators. The assignment defines a homomorphism from $G$. Here is a direct proof of injectivity, in the spirit of the two-generator embedding theorem of Higman, Neumann and Neumann~[1].
+
+Write $g_i$ for the corresponding element of $G$, taking $g_i=1$ at unused indices. On $\Z\times\Z\times G$ let $x$ add one to the first coordinate. Let $y$ preserve the first coordinate and act on the other two by
+$$
+(j,h)\longmapsto
+\begin{cases}
+(j+1,h)&\text{on fibre }0,\\
+(j,g_i^j h)&\text{on fibre }2i+1,\quad i\geq 0,\\
+(j,h)&\text{elsewhere}.
+\end{cases}
+$$
+The only possible common fibre of the supports of $y$ and $y^{x^{2i+1}}$ is $0$, since the difference of two odd integers is even. There $E_i$ sends $(j,h)$ to $(j,g_i^{-j}g_i^{j+1}h)=(j,g_i h)$. Elsewhere $E_i$ acts trivially. Thus the substituted relators hold, and the composite action of $G$ is faithful.
+
+\sectionhead{2.\quad The auxiliary presentation}
+Call the resulting group $A=\langle a,b\mid R_0,\ldots,R_{n-1}\rangle$. Choose the least prime $q>n$ and the least positive $d$ generating $\F_q^\times$ modulo $q$. Put $X=\{a,b\}$ and $U=\{u,v\}$. Define $P$ on $a,b,u,v,t,s$ by the following relations. The rightmost column records the number of relations in each row.
+\begin{alignat*}{3}
+ t^q&=1,\qquad t^s=t^d && &&\qquad (2)\\
+ [w,s]&=1 &&\quad(w\in X\cup U) &&\qquad (4)\\
+ [w^t,c]&=1 &&\quad(w\in X,\ c\in U) &&\qquad (4)\\
+ [w,z^u]&=1 &&\quad(w,z\in X) &&\qquad (4)\\
+ w^v&=ww^u &&\quad(w\in X) &&\qquad (2)\\
+ \prod_{i=0}^{n-1} R_i(a,b)^{t^i}&=1 &&\quad\text{in increasing order of }i &&\qquad (1)
+\end{alignat*}
+Only the final relation uses the contents of the words $R_i$. The auxiliary letters $u,v$ will detect a single factor of this product at a time.
+\newpage
+\sectionhead{3.\quad Recovering each defining relator}
+Conjugating the third row by powers of $s$ gives $[w^{t^{d^k}},c]=1$ for $w\in X$, $c\in U$ and $k\geq 0$. If $i\not\equiv j\pmod q$, choose $k$ with $d^k\equiv j-i\pmod q$. Conjugating by $t^i$ and using $t^q=1$ gives
+$$[w^{t^j},c^{t^i}]=1.$$
+Fix $0\leq i<n$ and $c\in U$. All factors of the last row except possibly the $i$th belong to the centraliser of $c^{t^i}$. Since their product, including the $i$th factor, is trivial, that factor belongs to the same centraliser. Conjugating back gives $[R_i(a,b),c]=1$.
+
+Put $L=\gen{a,b}\leq P$. The fourth and fifth rows are the mitosis relations of Baumslag, Dyer and Heller~[2, \S4]. Since $[L,L^u]=1$, the map $w\mapsto ww^u$ is a homomorphism on $L$. It agrees with conjugation by $v$ on $a,b$, hence on $L$. For $r=R_i(a,b)$ this gives
+$$r=r^v=rr^u=r^2.$$
+Thus $r=1$ for every $i$, and the assignment $a\mapsto a$, $b\mapsto b$ defines a homomorphism $A\to P$.
+
+\sectionhead{4.\quad A faithful model on the input group}
+Write $D=D_1\sqcup D_2\sqcup D_3$ with each $D_i$ countably infinite. On $D\times A$ let $A$ act by left multiplication on the second coordinate over $D_1$ and trivially elsewhere. Let $u$ interchange $D_1,D_2$ and fix $D_3$ pointwise. Choose a permutation $v$ of $D$ with $v^{-1}(D_1)=D_1\cup D_2$, using bijections $D_1\cup D_2\to D_1$ and $D_3\to D_2\cup D_3$. Both $u,v$ preserve the $A$ coordinate. Conjugation by $u$ gives a commuting copy over $D_2$, and conjugation by $v$ gives the diagonal action over $D_1\cup D_2$.
+
+Place this action over fibre $0$ of $\F_q\times D\times A$, acting trivially elsewhere. On the first coordinate alone let $t$ add one and let $s$ multiply by $d^{-1}$. Then $s^{-1}ts=t^d$, and $s$ centralises every permutation supported over fibre $0$. Conjugation by $t$ moves this support to fibre $-1$, giving the third row. Each factor of the last row is trivial because the relators hold in $A$. This representation of $P$ restricts to a faithful action of $A$, proving injectivity.
+
+Apply Step~1 again to the six letters of $P$. This preserves the count of seventeen relators. Composing the three substitutions embeds $G$ in the resulting two-generator group. Each initial $E_i$ is a commutator, so its image under substitution lies in $F(x,y)'$. Primality and generation of $\F_q^\times$ are decidable by finite tests, so both searches and all substitutions are effective. \hfill$\square$
+
+\smallskip
+\source{In Lean, \texttt{Embedding.inclusion\_injective} and \texttt{Embedding.inclusion\_le} give the two assertions about the map. The relator count is \texttt{Embedding.length\_compress}.}
+
+{\footnotesize
+[1] G. Higman, B. H. Neumann and H. Neumann, \href{https://doi.org/10.1112/jlms/s1-24.4.247}{Embedding theorems for groups}, J. London Math. Soc. \textbf{24} (1949), 247--254.\par
+[2] G. Baumslag, E. Dyer and A. Heller, \href{https://doi.org/10.1016/0022-4049(80)90040-7}{The topology of discrete groups}, J. Pure Appl. Algebra \textbf{16} (1980), 1--47.\par}
+\end{document}

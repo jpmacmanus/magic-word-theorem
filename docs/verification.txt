@@ -1,0 +1,97 @@
+Local verification of the Magic Word Theorem
+14 December 2026
+
+Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+Mathlib revision 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+
+All project modules were built from source with a populated dependency cache.
+The two statement files and the examples are checked separately by the script.
+
+$ bash check.sh
+Build completed successfully (1970 jobs).
+'EmbeddingCheck.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmbeddingCheck.twenty_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.theorem_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.magicWordTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.magicWordDivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.uncannyWordTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.cleverWordTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.Embedding.inclusion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.Embedding.inclusion_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.Embedding.padded_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.StageI.gamma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.Program.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicWord.Program.expand_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 13 axiom reports.
+[200, 178, 110, 122, 134, 146, 208, 220, 216, 228, 120, 128, 132, 140, 116, 128, 1216]
+(16268, 60100)
+(16268, 42588)
+
+$ LEAN_NUM_THREADS=1 lake env leanchecker -v MagicWord
+replaying MagicWord.FourWords.Blocks
+replaying MagicWord.FourWords.Wreath
+replaying MagicWord.FourWords.Basic
+replaying MagicWord.FourWords.Model
+replaying MagicWord.FourWords.Detector
+replaying MagicWord.Clever
+replaying MagicWord.Theorem
+replaying MagicWord.Construction
+replaying MagicWord.Embedding.Compression
+replaying MagicWord.Embedding.TwoGenerators
+replaying MagicWord.Embedding.CompressionModel
+replaying MagicWord.Embedding.CompressionCore
+replaying MagicWord.Embedding.TwoGeneratorsModel
+replaying MagicWord.Embedding.Bound
+replaying MagicWord.Embedding.CompressionPrime
+replaying MagicWord.StageI.Words
+replaying MagicWord.StageI.Correction
+replaying MagicWord.StageI.Isolation
+replaying MagicWord.StageI.Deep
+replaying MagicWord.StageI.Rotation
+replaying MagicWord.StageI.Character
+replaying MagicWord.StageI.Forcing
+replaying MagicWord.StageI.Separation
+replaying MagicWord.StageI.Gamma
+replaying MagicWord.StageI.Readout
+replaying MagicWord.StageI.Local
+replaying MagicWord.StageI.Residues
+replaying MagicWord.StageI.Derived
+replaying MagicWord.StageI.Recover
+replaying MagicWord.StageI.Arithmetic
+replaying MagicWord.StageI.Frame
+replaying MagicWord.StageI.Reads
+replaying MagicWord.StageI.Realisation
+replaying MagicWord.StageI.Affine
+replaying MagicWord.StageI.Model
+replaying MagicWord.CoverMaps
+replaying MagicWord.Parsers
+replaying MagicWord.StageIII.Realise
+replaying MagicWord.StageIII.Central
+replaying MagicWord.StageIII.Construction
+replaying MagicWord.StageIII.Vanish
+replaying MagicWord.StageIII.Product
+replaying MagicWord.StageIII.Transfer
+replaying MagicWord.StageIII.Pairs
+replaying MagicWord.StageIII.Stable
+replaying MagicWord.StageIII.Model
+replaying MagicWord.Program
+replaying MagicWord.Program.First
+replaying MagicWord.Program.Last
+replaying MagicWord.Program.Basic
+replaying MagicWord.Covers
+replaying MagicWord.Basic
+replaying MagicWord.FourWords
+replaying MagicWord.StageII.Words
+replaying MagicWord.StageII.Symmetries
+replaying MagicWord.StageII.Action
+replaying MagicWord.StageII.Forcing
+replaying MagicWord.StageII.Amalgam
+replaying MagicWord.StageII.Reverse
+replaying MagicWord.StageII.Arithmetic
+replaying MagicWord.StageII.Realisation
+replaying MagicWord.StageII.Affine
+replaying MagicWord.Uncanny
+replaying MagicWord.Universal
+replaying MagicWord
+
+Exit status 0 for both commands.
