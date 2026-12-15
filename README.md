@@ -1,6 +1,8 @@
+*The following text is AI-generated.*
+
 # The Magic Word Theorem
 
-A Lean 4 proof of Theorem 6.2 of Joseph P. MacManus and Vladimir Vankov, *Undecidability in two-relator presentations and four-manifolds*. Numbering follows draft 57. The formalisation covers the construction and proof in §§3–6, including the bounded presentation needed in §4.1. It stops before the applications in §7.
+A Lean 4 proof of Theorem 6.2 of Joseph P. MacManus and Vladimir Vankov, *Undecidability in two-relator presentations and four-manifolds*. The formalisation covers the construction and proof in §§3–6, including the bounded presentation needed in §4.1. It stops before the applications in §7.
 
 **Start with [Referee.lean](Referee.lean).** The declaration `Referee.theorem_6_2` spells out both presentations and the conclusion in Mathlib. The only construction from the project used in its statement is the function producing the word. The [embedding check](EmbeddingCheck.lean) is independent of the three stages. There is also a [two-page proof of the embedding](docs/Embedding.pdf) and a [version with links to Lean](Embedding.md).
 
